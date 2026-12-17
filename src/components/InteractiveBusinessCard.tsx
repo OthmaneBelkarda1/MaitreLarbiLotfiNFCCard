@@ -7,24 +7,22 @@ import { getShareUrl } from '../lib/share'
 import { useQrCode } from '../hooks/useQrCode'
 import { useInView } from '../hooks/useInView'
 import Logo from './ui/Logo'
-import { NfcMark, SocialIcon } from './ui/icons'
+import { NfcMark } from './ui/icons'
 import BrandMark from './ui/BrandMark'
 import Reveal from './ui/Reveal'
 
 const EDGE_LAYERS = [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]
 const MAX_TILT = 14
 
-/** Contact lines printed on the card: phone, then whatever is configured. */
+/** Contact lines printed on the card: phone, then e-mail / website / address when configured (no social links). */
 export function cardRows(withAddress = false): { key: string; icon: (size: number) => ReactNode; text: string }[] {
-  const { contact, social } = business
+  const { contact } = business
   const rows: { key: string; icon: (size: number) => ReactNode; text: string }[] = [
     { key: 'tel', icon: (s) => <Phone size={s} strokeWidth={2.2} />, text: contact.phoneDisplay },
   ]
   if (contact.email) rows.push({ key: 'mail', icon: (s) => <Mail size={s} strokeWidth={2.2} />, text: contact.email })
   if (contact.website)
     rows.push({ key: 'web', icon: (s) => <Globe size={s} strokeWidth={2.2} />, text: contact.websiteDisplay ?? contact.website.replace(/^https?:\/\//, '') })
-  for (const sl of social.slice(0, contact.website ? 0 : 1))
-    rows.push({ key: sl.url, icon: (s) => <SocialIcon name={sl.icon} size={s} />, text: sl.label })
   if (withAddress && contact.address) rows.push({ key: 'adr', icon: (s) => <MapPin size={s} strokeWidth={2.2} />, text: fullAddress(business) })
   return rows
 }

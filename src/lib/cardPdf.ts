@@ -20,9 +20,6 @@ const ICONS = {
     'M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384',
   mail: 'm22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7 M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
   globe: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20 M2 12h20',
-  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
-  linkedin:
-    'M6.5 3.5h11a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3z M8 10.5V16 M8 7.8v.1 M11.5 16v-3.2a2 2 0 0 1 4 0V16 M11.5 10.5V16',
 }
 
 const FONT_LOGO = '"Cormorant Garamond"'
@@ -126,15 +123,13 @@ export interface CardLink {
 
 /** Contact rows printed on the card (same order as the on-screen card). */
 function rows() {
-  const { contact, social } = business
+  const { contact } = business
   const out: { icon: string; text: string; uri: string }[] = [
     { icon: ICONS.phone, text: contact.phoneDisplay, uri: `tel:${contact.phone}` },
   ]
   if (contact.email) out.push({ icon: ICONS.mail, text: contact.email, uri: `mailto:${contact.email}` })
   if (contact.website)
     out.push({ icon: ICONS.globe, text: contact.websiteDisplay ?? contact.website.replace(/^https?:\/\//, ''), uri: contact.website })
-  for (const s of social.slice(0, contact.website ? 0 : 1))
-    out.push({ icon: s.icon === 'linkedin' ? ICONS.linkedin : ICONS.link, text: s.label, uri: s.url })
   return out
 }
 
